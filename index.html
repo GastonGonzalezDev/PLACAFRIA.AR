@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placa Fría | Manual de placas de aire acondicionado</title>
+<meta name="description" content="Manual práctico para técnicos: seguridad eléctrica, banco de pruebas y método de diagnóstico de placas On/Off e Inverter. Descargá gratis el checklist de seguridad.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Placa Fría | Manual de placas de aire acondicionado, Tomo 1">
+<meta property="og:description" content="Seguridad, banco de pruebas y método para diagnosticar placas On/Off e Inverter. Checklist gratis para imprimir.">
+<meta name="theme-color" content="#173d33">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef0ec;
+  --ink:#16222d;
+  --muted:#55616b;
+  --board:#173d33;
+  --board-2:#1f5245;
+  --trace:#3f7a66;
+  --amber:#f4b400;
+  --rule:#c9cfc8;
+  --white:#ffffff;
+  --display:"Saira Condensed","Arial Narrow",sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(34px,6vw,52px);font-weight:700;margin-bottom:20px}
+h3{font-size:26px;font-weight:700}
+p{margin:0 0 14px}
+.lead{max-width:60ch}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 22px;border-radius:4px;font-family:var(--body);font-weight:700;font-size:18px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-amber{background:var(--amber);color:var(--ink);border-color:var(--ink)}
+.btn-amber:hover{background:#ffc928}
+.btn-line{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55)}
+.btn-line:hover{border-color:var(--white)}
+.btn-ink{background:var(--ink);color:var(--white)}
+.btn-ink:hover{background:#24333f}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Hero: la placa */
+.hero{background:var(--board);color:var(--white);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%233f7a66' stroke-width='2'%3E%3Cpath d='M0 40h70l20 20h60M150 60h90M0 150h40l30-30h80l20 20h70M60 240v-50l25-25M190 0v40l-20 20M120 240v-40h60l20-20h40'/%3E%3Ccircle cx='150' cy='60' r='5'/%3E%3Ccircle cx='70' cy='120' r='5'/%3E%3Ccircle cx='85' cy='165' r='5'/%3E%3Ccircle cx='170' cy='60' r='0'/%3E%3Ccircle cx='200' cy='180' r='5'/%3E%3C/svg%3E")}
+.hero .wrap{position:relative;display:grid;gap:40px;padding-top:28px;padding-bottom:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:21px;color:#d9e6df}
+.brand svg{width:26px;height:26px}
+.hero h1{font-size:clamp(44px,9vw,84px);font-weight:800;max-width:14ch;margin-top:28px}
+.hero .lead{font-size:20px;color:#d9e6df;margin-top:18px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-note{font-size:15px;color:#a9c3b8;margin-top:14px}
+
+/* La etiqueta de advertencia: el momento memorable */
+.sticker{align-self:center;justify-self:center;width:min(100%,380px);background:var(--amber);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:22px 24px 24px;transform:rotate(-3deg);box-shadow:8px 10px 0 rgba(0,0,0,.28)}
+.sticker-top{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.sticker-top svg{width:64px;height:64px;flex:none}
+.volt{font-family:var(--display);font-weight:800;font-size:76px;line-height:.9}
+.volt small{display:block;font-size:22px;font-weight:700;line-height:1.1}
+.sticker p{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.02;margin:16px 0 0}
+.sticker .fine{font-family:var(--body);font-weight:400;font-size:15px;line-height:1.4;margin-top:12px}
+@media (min-width:860px){
+  .hero .wrap{grid-template-columns:1.35fr 1fr;align-items:end;padding-bottom:84px}
+  .hero-copy{padding-bottom:8px}
+}
+
+/* Secciones */
+section{padding:64px 0}
+.band{border-top:1px solid var(--rule)}
+
+.pains{display:grid;gap:0;margin-top:8px;border-top:2px solid var(--ink)}
+.pain{padding:18px 0;border-bottom:1px solid var(--rule);display:grid;gap:4px}
+.pain b{font-size:20px}
+.pain span{color:var(--muted)}
+@media (min-width:860px){.pains{grid-template-columns:repeat(3,1fr);gap:32px;border-top:0}.pain{border-top:2px solid var(--ink);border-bottom:0}}
+
+/* Índice del tomo (es una secuencia real de capítulos) */
+.toc{list-style:none;margin:8px 0 0;padding:0;counter-reset:cap}
+.toc li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--rule)}
+.toc li:last-child{border-bottom:1px solid var(--rule)}
+.toc .n{font-family:var(--display);font-weight:800;font-size:46px;line-height:.9;color:var(--board-2)}
+.toc h3{margin-bottom:6px}
+.toc p{color:var(--muted);margin:0;max-width:62ch}
+
+/* Muestra del estilo */
+.sample{background:var(--white);border:2px solid var(--ink);border-radius:6px;padding:24px;display:grid;gap:22px}
+.sample h3{font-size:24px;margin-bottom:8px}
+.calc{background:var(--paper);border-left:6px solid var(--amber);padding:14px 16px;font-size:17px}
+.calc strong{font-variant-numeric:tabular-nums}
+@media (min-width:860px){.sample{grid-template-columns:1fr 1fr;padding:36px;gap:40px}}
+
+/* Para quién */
+.fit{display:grid;gap:28px}
+.fit ul{margin:0;padding:0;list-style:none}
+.fit li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--rule)}
+.fit li svg{position:absolute;left:0;top:13px;width:20px;height:20px}
+@media (min-width:860px){.fit{grid-template-columns:1fr 1fr;gap:48px}}
+
+/* Precio */
+.price{background:var(--board);color:var(--white)}
+.price .wrap{display:grid;gap:32px}
+.tag{font-family:var(--display);font-weight:800;font-size:clamp(72px,14vw,120px);line-height:.85}
+.tag sup{font-size:.35em;vertical-align:top;position:relative;top:.35em;margin-right:4px}
+.was{color:#a9c3b8;font-size:17px;margin-top:10px}
+.price ul{margin:0 0 24px;padding-left:20px}
+.price li{margin:6px 0}
+.pay{font-size:15px;color:#a9c3b8;margin-top:14px}
+@media (min-width:860px){.price .wrap{grid-template-columns:.8fr 1.2fr;align-items:center}}
+
+/* Autor */
+.author{display:grid;gap:12px;max-width:68ch}
+
+/* Preguntas */
+details{border-top:1px solid var(--rule);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 32px 14px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font-family:var(--display);font-size:30px;font-weight:700;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);max-width:66ch;padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){summary::after{transition:none}}
+
+/* Cierre */
+.closing{text-align:left}
+.closing .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+footer{background:var(--ink);color:#b8c2ca;font-size:14px;padding:32px 0}
+footer p{max-width:80ch}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="brand"><svg role="img" aria-label="Placa Fría" style="height:40px;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 240" width="934" height="240"><rect x="12.00" y="12.00" width="216.00" height="216.00" rx="44.00" fill="#f4b400"/><path d="M55.62400000000001 72.92800000000001H89.75200000000001Q100.552 72.92800000000001 106.096 76.67200000000001Q111.64 80.41600000000001 113.584 87.61600000000001Q115.52799999999999 94.816 115.52799999999999 107.2Q115.52799999999999 118.864 113.728 126.06400000000001Q111.928 133.264 106.384 137.368Q100.84 141.472 89.75200000000001 141.472H78.664V172.0H55.62400000000001ZM83.84800000000001 121.888Q88.024 121.888 89.608 121.024Q91.19200000000001 120.16 91.768 117.28Q92.344 114.4 92.344 107.2Q92.344 100.0 91.84 97.12Q91.33600000000001 94.24000000000001 89.68 93.376Q88.024 92.512 83.992 92.512H78.664V121.888Z M124.744 172.0V72.92800000000001H171.976V92.656H147.784V114.54400000000001H168.952V134.272H147.784V172.0Z" fill="#16222d"/><path d="M60.00 192.00 H140.00 L160.00 172.00 H188.00" fill="none" stroke="#16222d" stroke-width="9.00" stroke-linecap="round" stroke-linejoin="round"/><circle cx="198.00" cy="172.00" r="10.00" fill="none" stroke="#16222d" stroke-width="8.00"/><path d="M286.9 68.8H322.45Q333.7 68.8 339.475 72.7Q345.25 76.60000000000001 347.275 84.10000000000001Q349.3 91.60000000000001 349.3 104.5Q349.3 116.65 347.425 124.15Q345.55 131.65 339.775 135.925Q334.0 140.2 322.45 140.2H310.9V172.0H286.9ZM316.3 119.80000000000001Q320.65 119.80000000000001 322.29999999999995 118.9Q323.95 118.0 324.54999999999995 115.0Q325.15 112.0 325.15 104.5Q325.15 97.0 324.625 94.0Q324.1 91.0 322.375 90.1Q320.65 89.2 316.45 89.2H310.9V119.80000000000001Z M360.9 172.0V68.8H384.9V150.85H409.35V172.0Z M464.75 172.0 461.6 152.8H440.90000000000003L437.75 172.0H414.05L434.0 68.8H468.95L488.9 172.0ZM451.7 90.7H450.65000000000003L444.05 132.85H458.3Z M529.3 173.2Q514.75 173.2 507.92499999999995 168.39999999999998Q501.09999999999997 163.6 498.92499999999995 152.8Q496.75 142.0 496.75 120.4Q496.75 98.95 499.0 88.15Q501.25 77.35000000000001 508.15 72.47500000000001Q515.05 67.60000000000001 529.3 67.60000000000001Q534.4 67.60000000000001 539.425 68.35000000000001Q544.4499999999999 69.10000000000001 547.3 70.15V89.05Q539.05 88.15 534.1 88.15Q527.1999999999999 88.15 524.7249999999999 90.025Q522.25 91.9 521.575 97.825Q520.9 103.75 520.9 120.4Q520.9 137.05 521.575 142.97500000000002Q522.25 148.9 524.7249999999999 150.775Q527.1999999999999 152.65 534.1 152.65Q542.1999999999999 152.65 547.6 151.75V170.5Q544.3 171.7 539.05 172.45Q533.8 173.2 529.3 173.2Z M605.1 172.0 601.9499999999999 152.8H581.25L578.1 172.0H554.4L574.35 68.8H609.3L629.25 172.0ZM592.05 90.7H591.0L584.4 132.85H598.65Z  M667.6 172.0V68.8H716.8000000000001V89.35000000000001H691.6V112.15H713.6500000000001V132.7H691.6V172.0Z M769.6500000000001 172.0 760.5 137.2H752.85V172.0H728.85V68.8H765.1500000000001Q776.4000000000001 68.8 782.25 72.55Q788.1 76.3 790.05 83.5Q792.0 90.7 792.0 103.0Q792.0 114.4 790.125 121.675Q788.25 128.95 782.5500000000001 132.7L794.4000000000001 172.0ZM768.0 103.15Q768.0 96.25 767.475 93.55000000000001Q766.95 90.85000000000001 765.225 90.025Q763.5 89.2 759.1500000000001 89.2H752.85V117.25H759.1500000000001Q763.5 117.25 765.1500000000001 116.425Q766.8000000000001 115.6 767.4000000000001 112.825Q768.0 110.05000000000001 768.0 103.15Z M805.7 172.0V68.8H829.7V172.0ZM806.0 59.500000000000014V58.750000000000014L813.95 37.45H835.5500000000001V38.2L823.5500000000001 59.500000000000014Z M889.9000000000001 172.0 886.75 152.8H866.0500000000001L862.9000000000001 172.0H839.2L859.1500000000001 68.8H894.1L914.0500000000001 172.0ZM876.85 90.7H875.8000000000001L869.2 132.85H883.45Z" fill="#ffffff"/></svg></div>
+      <h1>Diagnosticá placas de aire acondicionado con método y sin riesgos</h1>
+      <p class="lead">Tomo 1 de 4: seguridad eléctrica, banco de pruebas, electrónica aplicada y un método paso a paso para encontrar la falla en placas On/Off e Inverter. Escrito para técnicos, con ejemplos y checklists para usar en el taller.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-amber" href="checklist-seguridad.pdf" download data-track="checklist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          Descargar checklist gratis
+        </a>
+        <a class="btn btn-line" href="#precio">Ver el Tomo 1</a>
+      </div>
+      <p class="hero-note">PDF de una página para imprimir y pegar en el banco. Sin registro.</p>
+    </div>
+
+    <aside class="sticker" aria-label="Advertencia de alta tensión">
+      <div class="sticker-top">
+        <svg viewBox="0 0 64 58" aria-hidden="true"><path d="M32 3 61 55H3Z" fill="#16222d"/><path d="M32 12 53 50H11Z" fill="#f4b400"/><path d="M35 19 24 36h8l-4 11 12-18h-8l3-10z" fill="#16222d"/></svg>
+        <div class="volt">310 V<small>de corriente continua</small></div>
+      </div>
+      <p>Apagado no es lo mismo que descargado.</p>
+      <p class="fine">Es la tensión que puede guardar el capacitor del bus de una placa Inverter aunque el equipo esté desenchufado. El capítulo 1 empieza por acá.</p>
+    </aside>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>Si te pasó alguna de estas, este manual es para vos</h2>
+      <div class="pains">
+        <div class="pain"><b>El equipo no prende y no sabés por dónde arrancar.</b><span>Medís al azar, perdés horas y el cliente espera.</span></div>
+        <div class="pain"><b>Terminás cambiando la placa entera.</b><span>Muchas veces la falla era un componente de pocos pesos.</span></div>
+        <div class="pain"><b>Las placas Inverter te dan respeto.</b><span>Y con razón: tienen tensiones peligrosas aun desconectadas.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contenido">
+    <div class="wrap">
+      <h2>Qué incluye el Tomo 1</h2>
+      <p class="lead">Edición de lanzamiento, en PDF. Cada capítulo explica el porqué con ejemplos simples, después el cómo con pasos numerados, y cierra con autoevaluación y resumen.</p>
+      <ol class="toc">
+        <li><span class="n">1</span><div><h3>Seguridad eléctrica</h3><p>Dónde hay tensión en una placa, por qué el capacitor del bus sigue cargado, cómo descargarlo y verificarlo, las 7 reglas del taller y qué hacer ante una descarga.</p></div></li>
+        <li><span class="n">2</span><div><h3>Instrumentos y banco de pruebas</h3><p>Multímetro, capacímetro, lámpara en serie, diferencial y térmica: qué necesitás de verdad para medir seguro y cómo armar el banco con poco presupuesto.</p></div></li>
+        <li><span class="n">3</span><div><h3>Electrónica aplicada</h3><p>Cada componente de la placa: qué hace, cómo falla y cómo se mide. Qué necesita el micro para arrancar, cómo lee los sensores NTC y para qué sirve el cruce por cero.</p></div></li>
+        <li><span class="n">4</span><div><h3>Equipos On/Off e Inverter</h3><p>Qué hace cada placa, bloque por bloque, y por qué la comunicación entre unidades da tantos errores.</p></div></li>
+        <li><span class="n">5</span><div><h3>Método de diagnóstico</h3><p>Un orden fijo de 8 pasos para cualquier placa, de la recepción a las salidas. Con el árbol completo para el caso más común, la placa que no prende.</p></div></li>
+        <li><span class="n">6</span><div><h3>Cuando la falla no está en la placa</h3><p>Capacitor de marcha, compresor, ventiladores, válvula inversora, refrigerante y red: lo que conviene descartar antes de cambiar una placa.</p></div></li>
+        <li><span class="n">+</span><div><h3>Anexos para imprimir</h3><p>Glosario, checklist de recepción, tabla de síntomas, tabla de sensores NTC y hoja de registro de cada reparación.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Así explica el manual</h2>
+      <div class="sample">
+        <div>
+          <h3>El capacitor es un tanque</h3>
+          <p>Un tanque de agua elevado sigue lleno aunque cierres la llave de entrada. El capacitor grande del bus funciona igual: al desenchufar el equipo cortás la entrada, pero la energía que ya guardó sigue ahí.</p>
+          <p>Por eso la primera regla del taller es medir antes de tocar, siempre.</p>
+        </div>
+        <div>
+          <h3>Con números, no a ojo</h3>
+          <p>Para descargarlo se usa una resistencia de potencia, nunca un destornillador. ¿Cuánto tarda?</p>
+          <div class="calc">470 µF con 10 kΩ: tiempo característico <strong>10.000 Ω × 0,00047 F = 4,7 s</strong>. En unos 25 segundos queda casi en cero. Igual se deja un minuto y se verifica con el multímetro.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap fit">
+      <div>
+        <h2>Para quién es</h2>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f5245" stroke-width="3" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Técnicos de refrigeración que quieren reparar placas en lugar de cambiarlas.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f5245" stroke-width="3" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Electricistas y estudiantes técnicos con base en electricidad.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f5245" stroke-width="3" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Quienes empiezan con Inverter y quieren hacerlo seguro.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Para quién no</h2>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#9a3b2b" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Personas sin ninguna formación en electricidad: trabajar con 220 V y 310 V exige base previa.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#9a3b2b" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Quien busca códigos de error por marca: eso va en el Tomo 2.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="price" id="precio">
+    <div class="wrap">
+      <div>
+        <div class="tag"><sup>USD</sup>12</div>
+        <p class="was">Precio de preventa. Después del lanzamiento sale USD 15.</p>
+      </div>
+      <div>
+        <h2>Reservá el Tomo 1</h2>
+        <ul>
+          <li>PDF para leer en el celular o imprimir.</li>
+          <li>Los 6 capítulos, el árbol de diagnóstico y los anexos imprimibles.</li>
+          <li>Las actualizaciones de esta edición sin costo extra.</li>
+        </ul>
+        <a class="btn btn-amber" id="cta-buy" href="#" data-track="comprar">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.4-.7a11.8 11.8 0 0 1-4.6-4.1c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6a8.6 8.6 0 0 0 4 3.5c.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3s.1.7-.1 1.3z"/></svg>
+          <span id="cta-buy-label">Reservar por WhatsApp</span>
+        </a>
+        <p class="pay">Pagás en dólares con tarjeta o PayPal, o en pesos argentinos con Mercado Pago o transferencia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap"><div class="author">
+      <h2>Quién está detrás</h2>
+      <p>Placa Fría nace en un taller familiar de refrigeración en Resistencia, Chaco. El nombre sale de la primera regla del taller: a una placa se la mide en frío, desconectada y con el bus descargado. El manual está escrito como nos hubiera gustado aprender: primero entender por qué pasa cada cosa, después medir con orden.</p>
+      <p>El contenido técnico lo revisa un técnico de refrigeración con oficio antes de cada edición.</p>
+    </div></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Cómo lo recibo?</summary><p>Después del pago recibís al instante el PDF de la edición de lanzamiento. El 15 de enero te llega la versión final, con fotos y casos reales, sin costo extra.</p></details>
+      <details><summary>¿Sirve para placas Inverter?</summary><p>Sí. La seguridad y el método aplican a On/Off e Inverter. Las fallas específicas de cada tipo de placa se profundizan en el Tomo 2.</p></details>
+      <details><summary>¿Necesito instrumentos caros?</summary><p>No. Con un multímetro, una lámpara en serie y las protecciones del banco ya aplicás todo el Tomo 1. El capítulo 2 explica qué comprar primero.</p></details>
+      <details><summary>¿Puedo pagar desde fuera de Argentina?</summary><p>Sí, se cobra en dólares con tarjeta internacional o PayPal.</p></details>
+      <details><summary>¿Y si no me sirve?</summary><p>Escribime dentro de los 10 días de la compra y te devuelvo el dinero.</p></details>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="wrap">
+      <h2>Empezá por la seguridad, hoy mismo</h2>
+      <p class="lead">El checklist es gratis y resume lo más importante del capítulo 1.</p>
+      <div class="row">
+        <a class="btn btn-ink" href="checklist-seguridad.pdf" download data-track="checklist">Descargar checklist gratis</a>
+        <a class="btn btn-amber" href="#precio">Reservar a USD 12</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Material técnico para personas con formación en electricidad o refrigeración. No reemplaza la capacitación, las normas de seguridad ni el criterio profesional. Trabajar con tensión de red y con capacitores cargados puede causar lesiones graves.</p>
+    <p>© 2026 Placa Fría. Resistencia, Chaco, Argentina.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== CONFIGURACIÓN: completá estos tres datos antes de publicar ===== */
+const CONFIG = {
+  // Tu número de WhatsApp con código de país, sin + ni espacios. Ej. Chaco: 549362xxxxxxx
+  whatsapp: "549362XXXXXXX",
+  // Link de pago de Hotmart (o Payhip). Si lo dejás vacío, el botón abre WhatsApp.
+  linkPago: "",
+  // Mensaje que se precarga en WhatsApp
+  mensaje: "Hola Placa Fría, quiero comprar el Tomo 1 del manual de placas."
+};
+/* ===================================================================== */
+(function(){
+  var btn = document.getElementById("cta-buy");
+  var label = document.getElementById("cta-buy-label");
+  if (CONFIG.linkPago) {
+    btn.href = CONFIG.linkPago;
+    label.textContent = "Comprar el Tomo 1";
+    btn.querySelector("svg").style.display = "none";
+  } else if (/^\d{10,15}$/.test(CONFIG.whatsapp)) {
+    btn.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje);
+  } else {
+    // Todavía no hay link de pago ni WhatsApp: el botón lleva al checklist gratis.
+    btn.href = "checklist-seguridad.pdf";
+    btn.setAttribute("download", "");
+    label.textContent = "Preventa muy pronto: bajá el checklist";
+    btn.querySelector("svg").style.display = "none";
+    return;
+  }
+  btn.target = "_blank";
+  btn.rel = "noopener";
+})();
+</script>
+</body>
+</html>
