@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placa Fría Tomo 2 · Placas On/Off y unidad interior</title><meta name="description" content="El Tomo 2 del Manual de placas de aire acondicionado: fuente, relés, sensores, motores del ventilador y swing, y las fallas típicas del clima del NEA.">
+<meta property="og:title" content="Placa Fría Tomo 2 · Placas On/Off y unidad interior"><meta property="og:description" content="El Tomo 2 del Manual de placas de aire acondicionado: fuente, relés, sensores, motores del ventilador y swing, y las fallas típicas del clima del NEA."><meta property="og:image" content="portada.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:'Atkinson Hyperlegible';src:url('fonts/atkinson-hyperlegible-latin-400-normal.woff2');font-weight:400;font-style:normal}@font-face{font-family:'Atkinson Hyperlegible';src:url('fonts/atkinson-hyperlegible-latin-700-normal.woff2');font-weight:700;font-style:normal}@font-face{font-family:'Atkinson Hyperlegible';src:url('fonts/atkinson-hyperlegible-latin-400-italic.woff2');font-weight:400;font-style:italic}@font-face{font-family:'Saira Condensed';src:url('fonts/saira-condensed-latin-600-normal.woff2');font-weight:600;font-style:normal}@font-face{font-family:'Saira Condensed';src:url('fonts/saira-condensed-latin-700-normal.woff2');font-weight:700;font-style:normal}@font-face{font-family:'Saira Condensed';src:url('fonts/saira-condensed-latin-800-normal.woff2');font-weight:800;font-style:normal}
+:root{--ink:#16222d;--mut:#55616b;--main:#173D33;--main2:#1F5245;--amber:#f4b400;--tint:#E6EFE9;--paper:#EEF0EC}
+*{box-sizing:border-box} body{margin:0;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink);font-size:18px;line-height:1.55;background:#fff}
+h1,h2,h3{font-family:'Saira Condensed',sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,42px);font-weight:800}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+header{background:var(--main);color:#fff;position:relative;overflow:hidden}
+header .pt{position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27260%27%20height%3D%27260%27%20fill%3D%27none%27%20stroke%3D%27%233f7a66%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2040h70l20%2020h60M150%2060h110M0%20150h40l30-30h80l20%2020h90M60%20260v-50l25-25M190%200v40l-20%2020M120%20260v-40h60l20-20h60%27/%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2760%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%27120%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2785%27%20cy%3D%27185%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27200%27%20r%3D%275%27/%3E%3C/svg%3E");background-size:260px}
+header .w{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;padding-top:34px;padding-bottom:56px}
+.top{display:flex;align-items:center;gap:10px;font-family:'Saira Condensed';font-weight:700;font-size:18px;letter-spacing:.02em;margin-bottom:34px}
+.kick{font-family:'Saira Condensed';font-weight:600;font-size:20px;color:#A9C3B8}
+header h1{font-size:clamp(40px,6vw,64px);font-weight:800;margin:.15em 0 .3em}
+header p.lead{font-size:20px;color:#e9eff5;max-width:34em}
+.cover img{width:100%;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(2deg)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:var(--ink);font-family:'Saira Condensed';font-weight:800;font-size:24px;padding:14px 26px;border-radius:8px;text-decoration:none;border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink)}
+.btn:hover{transform:translate(1px,1px);box-shadow:3px 4px 0 var(--ink)}
+.note{font-size:15px;color:#d5e0ea;margin-top:14px}
+section{padding:64px 0} .band{background:var(--paper)}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;list-style:none;padding:0}
+.pains li{background:#fff;border:2px solid var(--tint);border-left:6px solid var(--main);border-radius:8px;padding:16px 18px}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.cap{display:flex;gap:14px;background:#fff;border-radius:8px;padding:16px;border:1px solid #d6dee6}
+.cap span{font-family:'Saira Condensed';font-weight:800;font-size:40px;color:var(--main);line-height:1;min-width:30px}
+.cap p{margin:.2em 0 0;color:var(--mut);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px} .two ul{padding-left:20px}
+.no li::marker{content:"✕  "} .si li::marker{content:"✓  ";color:var(--main)}
+.price{background:var(--main);color:#fff} .price .box{background:#fff;color:var(--ink);border-radius:12px;padding:30px;max-width:560px;margin:0 auto;text-align:center;border:3px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.25)}
+.price .big{font-family:'Saira Condensed';font-weight:800;font-size:72px;line-height:1} .price .old{color:var(--mut);font-size:17px}
+.price ul{text-align:left;list-style:none;padding:0;margin:20px 0} .price li{padding:6px 0;border-bottom:1px solid #e3e8ed}
+.price li::before{content:"✓ ";color:var(--main);font-weight:700}
+details{background:#fff;border-radius:8px;padding:14px 18px;margin:10px 0;border:1px solid #d6dee6}
+summary{font-weight:700;cursor:pointer} details p{margin:.6em 0 0}
+.quote{font-family:'Saira Condensed';font-weight:700;font-size:26px;border-left:6px solid var(--amber);padding-left:18px;margin:20px 0}
+footer{background:var(--ink);color:#aab6c2;font-size:14px;padding:30px 0} footer a{color:#fff}
+.legal{font-size:14px;color:var(--mut)}
+@media(max-width:760px){header .w,.two{grid-template-columns:1fr} .cover{max-width:320px}}
+</style></head><body>
+<header><div class="pt"></div><div class="w"><div>
+<div class="top"><svg viewBox="0 0 120 120" width="34" height="34" aria-hidden="true">
+<polygon points="58,25 6,12 6,40" fill="#F4B400" opacity=".9"/><polygon points="62,25 114,12 114,40" fill="#F4B400" opacity=".9"/>
+<polygon points="45,19 60,7 75,19" fill="#fff"/><rect x="49" y="19" width="22" height="14" rx="2" fill="#F4B400"/>
+<polygon points="49,36 71,36 78,98 42,98" fill="#fff"/><polygon points="46.2,62 73.8,62 75.2,74 44.8,74" fill="#173D33"/>
+<path d="M14 108 Q37 96 60 106 Q83 96 106 108" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<path d="M60 98 V106" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>PLACA FRÍA</div>
+<div class="kick">Manual de placas de aire acondicionado · Tomo 2</div><h1>Reparar la placa interior On/Off, bloque por bloque</h1><p class="lead">Fuente, relés, sensores, motor del ventilador, swing y receptor: qué medir, en qué orden y qué significa cada lectura. Más las fallas que el calor, la humedad y las tormentas del NEA les hacen a las placas.</p>
+<a class="btn" id="cta-buy" href="#precio"><span id="cta-buy-label">Reservar el Tomo 2</span></a>
+<div class="note">PDF de 7 capítulos y 5 anexos · Lo recibís por mail al instante</div></div>
+<div class="cover"><img src="portada.png" alt="Tapa del libro Placa Fría Tomo 2 · Placas On/Off y unidad interior"></div></div></header>
+<section><div class="w"><h2>Si te pasó alguna de estas, este tomo es para vos</h2><ul class="pains"><li>La fuente arranca y se corta, y no sabés si es el integrado o los capacitores.</li><li>El compresor no se apaga nunca con el control.</li><li>El ventilador interior arranca, gira unos segundos y se para.</li><li>El equipo corta antes de enfriar y no muestra ningún código.</li><li>Después de una tormenta, cambiaste el fusible y la placa sigue muerta.</li></ul></div></section>
+<section class="band" id="contenido"><div class="w"><h2>Qué incluye el Tomo 2</h2><p>Siete capítulos que siguen el camino de la energía en la placa interior, con ilustraciones propias, recuadros de alerta, autoevaluaciones y anexos para imprimir.</p><div class="caps"><div class="cap"><span>1</span><div><b>El mapa de la placa interior</b><p>Los seis bloques, la bornera hacia la exterior y el modo de prueba.</p></div></div><div class="cap"><span>2</span><div><b>La fuente de alimentación</b><p>Lineal y conmutada, tensiones esperadas y la fuente que "respira".</p></div></div><div class="cap"><span>3</span><div><b>Relés y salidas de potencia</b><p>Del micro al borne: driver, bobina, contacto, relés pegados y picados.</p></div></div><div class="cap"><span>4</span><div><b>Los sensores de la unidad interior</b><p>Ambiente y serpentina, y las fallas que no dan código.</p></div></div><div class="cap"><span>5</span><div><b>El ventilador interior</b><p>Motor PG con triac, sensor de velocidad y motor DC.</p></div></div><div class="cap"><span>6</span><div><b>Swing, display y control remoto</b><p>Motor paso a paso, receptor infrarrojo y cable plano.</p></div></div><div class="cap"><span>7</span><div><b>Las fallas del clima del NEA</b><p>Calor, humedad, tormentas, cortes de luz e insectos.</p></div></div></div></div></section>
+<section><div class="w"><h2>Así explica el manual</h2><p class="quote">Si al motor DC le llegan la alta tensión, la baja tensión y una señal de velocidad válida, y no gira, el motor está dañado: la placa cumple su parte.</p><p>Cada falla tiene un paso a paso en orden, con lo que tenés que medir y lo que significa cada resultado. Y en los anexos: tabla de síntomas, hojas de medición de la fuente y de los relés, y un registro de casos para tu taller.</p></div></section>
+<section class="band"><div class="w two"><div class="si"><h2>Para quién es</h2><ul><li>Técnicos de refrigeración que quieren reparar placas en vez de cambiarlas.</li><li>Electrónicos que quieren entrar en el aire acondicionado.</li><li>Quien ya leyó el Tomo 1 y quiere seguir con la placa interior.</li></ul></div>
+<div class="no"><h2>Para quién no</h2><ul><li>Personas sin formación en electricidad.</li><li>Quien busca códigos de error de Inverter (eso es el Tomo 3).</li><li>Quien busca instalar equipos, no repararlos.</li></ul></div></div></section>
+<section class="price" id="precio"><div class="w"><div class="box"><h2>Preventa del Tomo 2</h2>
+<div class="big">USD 12</div><div class="old">Después de la preventa: USD 15 · Pack de los 4 tomos: alrededor de USD 39</div><ul><li>El Tomo 2 completo en PDF, edición de lanzamiento</li><li>La versión final revisada, sin costo, cuando salga</li><li>Tabla de síntomas y hojas de medición para imprimir</li><li>7 ilustraciones propias y autoevaluaciones con respuestas</li></ul>
+<a class="btn" id="cta-buy-2" href="#"><span id="cta-buy-label-2">Reservar el Tomo 2</span></a>
+<p class="legal" style="margin-top:16px">Garantía de 10 días: si no te sirve, te devolvemos la plata.</p></div></div></section>
+<section class="band"><div class="w"><h2>Preguntas frecuentes</h2><details><summary>¿Necesito el Tomo 1?</summary><p>Se recomienda: el Tomo 2 usa la seguridad, los instrumentos y el método de 8 pasos del Tomo 1, y la tabla de sensores NTC está en su Anexo D. <a href="https://placafria.vercel.app/">Conseguí el Tomo 1 acá</a>.</p></details><details><summary>¿Sirve para equipos Inverter?</summary><p>La fuente, los sensores, el swing y el receptor son parecidos en la unidad interior de un Inverter. La parte de potencia de Inverter y los códigos están en el Tomo 3.</p></details><details><summary>¿Cómo lo recibo?</summary><p>Apenas se acredita el pago te llega un mail con el PDF. La versión final te llega sin costo cuando esté lista.</p></details><details><summary>¿Los valores están revisados?</summary><p>Es la edición de lanzamiento: los valores orientativos están marcados para que un técnico con oficio los revise antes de la versión final.</p></details><details><summary>¿Hay precio para academias?</summary><p>Sí. Escribinos por WhatsApp para compras desde 10 copias.</p></details></div></section>
+<section><div class="w"><h2>Llevate la tabla de síntomas, gratis</h2><p>Una página para tener en el banco: doce síntomas de la unidad interior On/Off, con la primera sospecha y la primera medición de cada uno.</p>
+<a class="btn" href="tabla-sintomas-on-off.pdf" download>Bajar la tabla gratis</a></div></section>
+<footer><div class="w">¿Todavía no tenés el Tomo 1? <a href="https://placafria.vercel.app/">Fundamentos, seguridad y método de diagnóstico</a>.<br>© 2026 Placa Fría · una colección de Faro Ediciones. Material técnico para personas con formación en electricidad o refrigeración.</div></footer>
+<script>
+/* ===== CONFIGURACIÓN: completá estos datos antes de publicar ===== */
+const CONFIG = {
+  // Tu número de WhatsApp con código de país, sin + ni espacios. Ej. Chaco: 549362xxxxxxx
+  whatsapp: "549362XXXXXXX",
+  // Link de pago de Hotmart (o Payhip). Si lo dejás vacío, el botón ofrece el PDF gratis.
+  linkPago: "",
+  mensaje: "Hola Placa Fría, quiero comprar el Tomo 2 del manual de placas."
+};
+/* ================================================================= */
+(function(){
+  var ids = [["cta-buy","cta-buy-label"],["cta-buy-2","cta-buy-label-2"]];
+  ids.forEach(function(p){
+    var btn = document.getElementById(p[0]), label = document.getElementById(p[1]);
+    if (CONFIG.linkPago) { btn.href = CONFIG.linkPago; label.textContent = "Comprar el Tomo 2"; }
+    else if (/^\d{10,15}$/.test(CONFIG.whatsapp)) { btn.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje); }
+    else { btn.href = "tabla-sintomas-on-off.pdf"; btn.setAttribute("download",""); label.textContent = "Preventa muy pronto: bajá la tabla gratis"; return; }
+    btn.target = "_blank"; btn.rel = "noopener";
+  });
+})();
+</script></body></html>
