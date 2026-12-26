@@ -116,6 +116,7 @@ section{padding:64px 0}
 .price ul{margin:0 0 24px;padding-left:20px}
 .price li{margin:6px 0}
 .pay{font-size:15px;color:#a9c3b8;margin-top:14px}
+.pay a{color:var(--white);font-weight:700}
 @media (min-width:860px){.price .wrap{grid-template-columns:.8fr 1.2fr;align-items:center}}
 
 /* Autor */
@@ -236,21 +237,18 @@ footer p{max-width:80ch}
   <section class="price" id="precio">
     <div class="wrap">
       <div>
-        <div class="tag"><sup>USD</sup>12</div>
-        <p class="was">Precio de preventa. Después del lanzamiento sale USD 15.</p>
+        <div class="tag"><sup>$</sup>19.900</div>
+        <p class="was">Pesos argentinos. Desde otro país: USD 12. Precio de preventa.</p>
       </div>
       <div>
-        <h2>Reservá el Tomo 1</h2>
+        <h2>Comprá el Tomo 1</h2>
         <ul>
           <li>PDF para leer en el celular o imprimir.</li>
           <li>Los 6 capítulos, el árbol de diagnóstico y los anexos imprimibles.</li>
           <li>Las actualizaciones de esta edición sin costo extra.</li>
         </ul>
-        <a class="btn btn-amber" id="cta-buy" href="checklist-seguridad.pdf" download data-track="comprar">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2s-1 .2-3.4-.7a11.8 11.8 0 0 1-4.6-4.1c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6a8.6 8.6 0 0 0 4 3.5c.3.1.4.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3s.1.7-.1 1.3z"/></svg>
-          <span id="cta-buy-label">Preventa muy pronto: bajá el checklist</span>
-        </a>
-        <p class="pay">Pagás en dólares con tarjeta o PayPal, o en pesos argentinos con Mercado Pago o transferencia.</p>
+        <a class="btn btn-amber" id="cta-buy" href="https://faroediciones.myshopify.com/products/placa-fria-tomo-1?utm_source=placafria&amp;utm_medium=landing" target="_blank" rel="noopener" data-track="comprar">Comprar en pesos: $19.900</a>
+        <p class="pay">En Argentina pagás en pesos con Mercado Pago. ¿Estás en otro país? <a href="https://pay.hotmart.com/B109057899K" target="_blank" rel="noopener" data-track="comprar-usd">Pagalo en dólares: USD 12</a></p>
       </div>
     </div>
   </section>
@@ -290,7 +288,7 @@ footer p{max-width:80ch}
       <p class="lead">El checklist es gratis y resume lo más importante del capítulo 1.</p>
       <div class="row">
         <a class="btn btn-ink" href="checklist-seguridad.pdf" download data-track="checklist">Descargar checklist gratis</a>
-        <a class="btn btn-amber" href="#precio">Reservar a USD 12</a>
+        <a class="btn btn-amber" href="#precio">Comprar el Tomo 1</a>
       </div>
     </div>
   </section>
@@ -303,37 +301,5 @@ footer p{max-width:80ch}
   </div>
 </footer>
 
-<script>
-/* ===== CONFIGURACIÓN: completá estos tres datos antes de publicar ===== */
-const CONFIG = {
-  // Tu número de WhatsApp con código de país, sin + ni espacios. Ej. Chaco: 549362xxxxxxx
-  whatsapp: "549362XXXXXXX",
-  // Link de pago de Hotmart (o Payhip). Si lo dejás vacío, el botón abre WhatsApp.
-  linkPago: "https://pay.hotmart.com/B109057899K",
-  // Mensaje que se precarga en WhatsApp
-  mensaje: "Hola Placa Fría, quiero comprar el Tomo 1 del manual de placas."
-};
-/* ===================================================================== */
-(function(){
-  var btn = document.getElementById("cta-buy");
-  var label = document.getElementById("cta-buy-label");
-  if (CONFIG.linkPago) {
-    btn.href = CONFIG.linkPago;
-    label.textContent = "Comprar el Tomo 1";
-    btn.querySelector("svg").style.display = "none";
-  } else if (/^\d{10,15}$/.test(CONFIG.whatsapp)) {
-    btn.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje);
-  } else {
-    // Todavía no hay link de pago ni WhatsApp: el botón lleva al checklist gratis.
-    btn.href = "checklist-seguridad.pdf";
-    btn.setAttribute("download", "");
-    label.textContent = "Preventa muy pronto: bajá el checklist";
-    btn.querySelector("svg").style.display = "none";
-    return;
-  }
-  btn.target = "_blank";
-  btn.rel = "noopener";
-})();
-</script>
 </body>
 </html>
